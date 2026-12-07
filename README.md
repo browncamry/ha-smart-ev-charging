@@ -2,7 +2,7 @@
 
 A hardware-agnostic, HACS-compatible Home Assistant custom integration (`smart_ev`) that automates **excess solar EV charging**, **dynamic charging current regulation**, **home battery SOC protection**, **free-energy / time-of-use windows**, **HVAC load-shedding**, **persistent EV SOC caching**, and **overnight low-SOC emergency top-up**—with **Dry-Run (Advise Only) Mode** and **anti-cloud-flicker debouncing**.
 
-See [create_dashboard.md](create_dashboard.md) for a ready-to-paste Home Assistant dashboard.
+See [CAPABILITIES.md](CAPABILITIES.md) for a full side-by-side breakdown of how the integration behaves across **Solar + Battery**, **Solar Only**, and **No-Solar / Grid-Only** homes, and [create_dashboard.md](create_dashboard.md) for a ready-to-paste Home Assistant dashboard.
 
 ## Works With Any Hardware (First-Class Sigenergy Support)
 

@@ -87,6 +87,7 @@ class EvConfig:
 
     automation_enabled: bool = DEFAULT_AUTOMATION_ENABLED
     dry_run: bool = DEFAULT_DRY_RUN
+    has_solar: bool = True
     charging_mode: ChargingMode = DEFAULT_CHARGING_MODE
     current_control_mode: CurrentControlMode = DEFAULT_CURRENT_CONTROL_MODE
 

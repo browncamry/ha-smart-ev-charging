@@ -30,6 +30,7 @@ class SmartEvSelectDescription(SelectEntityDescription):
 
     option_key: str
     default: str
+    requires_solar: bool = False
     requires_charger_current: bool = False
 
 
@@ -49,6 +50,7 @@ SELECTS: tuple[SmartEvSelectDescription, ...] = (
         option_key=CONF_CURRENT_CONTROL_MODE,
         default=DEFAULT_CURRENT_CONTROL_MODE.value,
         options=[m.value for m in CurrentControlMode],
+        requires_solar=True,
         requires_charger_current=True,
     ),
 )
@@ -64,7 +66,8 @@ async def async_setup_entry(
     entities = [
         SmartEvSelect(coordinator, entry, desc)
         for desc in SELECTS
-        if not desc.requires_charger_current or coordinator.has_charger_current
+        if (not desc.requires_charger_current or coordinator.has_charger_current)
+        and (not desc.requires_solar or coordinator.has_solar)
     ]
     async_add_entities(entities)
 

@@ -319,6 +319,7 @@ class SmartEvConfigFlow(ConfigFlow, domain=DOMAIN):
             cleaned = _clean_optional_fields(
                 user_input,
                 [
+                    CONF_PV_POWER_SENSOR,
                     CONF_CONSUMED_POWER_SENSOR,
                     CONF_GRID_POWER_SENSOR,
                     CONF_HOME_BATTERY_SOC_SENSOR,
@@ -329,10 +330,9 @@ class SmartEvConfigFlow(ConfigFlow, domain=DOMAIN):
 
         schema = vol.Schema(
             {
-                vol.Required(
-                    CONF_PV_POWER_SENSOR,
-                    default=self._data.get(CONF_PV_POWER_SENSOR, vol.UNDEFINED),
-                ): _entity_selector("sensor", device_class="power"),
+                _opt_entity(CONF_PV_POWER_SENSOR, self._data): _entity_selector(
+                    "sensor", device_class="power"
+                ),
                 _opt_entity(CONF_CONSUMED_POWER_SENSOR, self._data): _entity_selector(
                     "sensor", device_class="power"
                 ),

@@ -377,6 +377,34 @@ class SmartEvEngine:
         # ------------------------------------------------------------------
         # 7. Solar Charging Evaluation (Morning & Afternoon in Auto, or any time in Solar Only)
         # ------------------------------------------------------------------
+        if not config.has_solar:
+            self._clear_solar_timers()
+            desired_stop_no_solar: bool | None = None
+            if (
+                config.enable_emergency_charging
+                and now_time >= config.emergency_end
+                and now_time < config.morning_solar_start
+                and snapshot.charger_is_charging
+            ):
+                desired_stop_no_solar = False
+            return self._finish(
+                EvDecision(
+                    strategy=StrategyMode.IDLE,
+                    reason=(
+                        "No solar PV sensor configured — waiting for free tariff, "
+                        "overnight emergency, or manual boost window."
+                    ),
+                    active_window=active_window,
+                    desired_charging=desired_stop_no_solar,
+                    target_current_a=None,
+                    excess_solar_kw=excess_solar_kw,
+                    house_baseload_kw=house_baseload_kw,
+                    estimated_ev_kw=estimated_ev_kw,
+                    effective_ev_soc=effective_ev_soc,
+                    diagnostics=base_diag,
+                )
+            )
+
         in_morning_solar = in_time_window(
             now_time, config.morning_solar_start, config.morning_solar_end
         )

@@ -40,9 +40,9 @@
       },
       "energy": {
         "title": "Solar PV, House Load & Home Battery",
-        "description": "Select your inverter/meter sensors. Units (W, kW, MW) are normalized automatically. Home battery is optional.",
+        "description": "All sensors here are optional—leave Solar PV blank for Grid / Time-of-Use-only operation. Units (W, kW, MW) are normalized automatically.",
         "data": {
-          "pv_power_sensor": "Solar PV power sensor",
+          "pv_power_sensor": "Solar PV power sensor (optional)",
           "consumed_power_sensor": "House consumed power sensor (optional)",
           "grid_power_sensor": "Net grid power sensor (optional, +import / -export)",
           "grid_invert_sign": "Invert grid sensor sign (enable if + means export)",

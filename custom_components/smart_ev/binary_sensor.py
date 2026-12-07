@@ -26,6 +26,7 @@ class SmartEvBinarySensorDescription(BinarySensorEntityDescription):
 
     is_on_fn: Callable[[SmartEvCoordinator, EvDecision], bool]
     requires_hvac: bool = False
+    requires_solar: bool = False
 
 
 BINARY_SENSORS: tuple[SmartEvBinarySensorDescription, ...] = (
@@ -40,6 +41,7 @@ BINARY_SENSORS: tuple[SmartEvBinarySensorDescription, ...] = (
         name="Solar Surplus Charging",
         icon="mdi:white-balance-sunny",
         is_on_fn=lambda coord, dec: dec.strategy == StrategyMode.SOLAR_CHARGING,
+        requires_solar=True,
     ),
     SmartEvBinarySensorDescription(
         key="hvac_load_shedding_active",
@@ -67,7 +69,8 @@ async def async_setup_entry(
     entities = [
         SmartEvBinarySensor(coordinator, entry, desc)
         for desc in BINARY_SENSORS
-        if not desc.requires_hvac or coordinator.has_hvac
+        if (not desc.requires_hvac or coordinator.has_hvac)
+        and (not desc.requires_solar or coordinator.has_solar)
     ]
     async_add_entities(entities)
 

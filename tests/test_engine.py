@@ -546,6 +546,32 @@ class TestSmartEvEngine(unittest.TestCase):
         self.assertEqual(d_live_plugged.strategy, StrategyMode.SOLAR_CHARGING)
         self.assertTrue(d_live_plugged.desired_charging)
 
+    def test_no_solar_grid_only_mode(self) -> None:
+        engine = SmartEvEngine()
+        cfg = EvConfig(has_solar=False, free_window_auto_charge=True, dry_run=False)
+
+        # Morning outside free/emergency windows -> cleanly IDLE
+        d_morning = engine.evaluate(
+            EvSnapshot(now=dt(9, 30), ev_plugged_in=True), cfg
+        )
+        self.assertEqual(d_morning.strategy, StrategyMode.IDLE)
+        self.assertIsNone(d_morning.desired_charging)
+
+        # Free tariff window (12:30) -> charges at 32A
+        d_free = engine.evaluate(
+            EvSnapshot(now=dt(12, 30), ev_plugged_in=True, cached_ev_soc=50.0), cfg
+        )
+        self.assertEqual(d_free.strategy, StrategyMode.FREE_WINDOW_CHARGING)
+        self.assertTrue(d_free.desired_charging)
+        self.assertEqual(d_free.target_current_a, 32)
+
+        # Peak cutoff (17:00) -> stops charging
+        d_peak = engine.evaluate(
+            EvSnapshot(now=dt(17, 0), ev_plugged_in=True, charger_is_charging=True), cfg
+        )
+        self.assertEqual(d_peak.strategy, StrategyMode.PEAK_CUTOFF)
+        self.assertFalse(d_peak.desired_charging)
+
 
 if __name__ == "__main__":
     unittest.main()

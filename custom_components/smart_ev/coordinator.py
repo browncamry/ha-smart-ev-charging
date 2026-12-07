@@ -208,6 +208,10 @@ class SmartEvCoordinator(DataUpdateCoordinator[EvDecision]):
         return bool(self._cfg(CONF_AUTOMATION_ENABLED, DEFAULT_AUTOMATION_ENABLED))
 
     @property
+    def has_solar(self) -> bool:
+        return bool(self._cfg(CONF_PV_POWER_SENSOR))
+
+    @property
     def has_home_battery(self) -> bool:
         return bool(self._cfg(CONF_HOME_BATTERY_SOC_SENSOR))
 
@@ -244,6 +248,7 @@ class SmartEvCoordinator(DataUpdateCoordinator[EvDecision]):
                 self._cfg(CONF_AUTOMATION_ENABLED, DEFAULT_AUTOMATION_ENABLED)
             ),
             dry_run=bool(self._cfg(CONF_DRY_RUN, DEFAULT_DRY_RUN)),
+            has_solar=self.has_solar,
             charging_mode=charging_mode,
             current_control_mode=current_mode,
             enable_free_window=bool(

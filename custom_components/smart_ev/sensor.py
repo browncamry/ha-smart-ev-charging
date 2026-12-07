@@ -31,6 +31,7 @@ class SmartEvSensorDescription(SensorEntityDescription):
     value_fn: Callable[[SmartEvCoordinator, EvDecision], Any]
     attrs_fn: Callable[[SmartEvCoordinator, EvDecision], dict[str, Any]] | None = None
     requires_ev_soc: bool = False
+    requires_solar: bool = False
 
 
 def _recommended_action(decision: EvDecision) -> str:
@@ -121,6 +122,7 @@ SENSORS: tuple[SmartEvSensorDescription, ...] = (
             "house_baseload_kw": dec.house_baseload_kw,
             "estimated_ev_kw": dec.estimated_ev_kw,
         },
+        requires_solar=True,
     ),
     SmartEvSensorDescription(
         key="house_baseload_power",
@@ -176,7 +178,8 @@ async def async_setup_entry(
     entities = [
         SmartEvSensor(coordinator, entry, desc)
         for desc in SENSORS
-        if not desc.requires_ev_soc or coordinator.has_ev_soc
+        if (not desc.requires_ev_soc or coordinator.has_ev_soc)
+        and (not desc.requires_solar or coordinator.has_solar)
     ]
     async_add_entities(entities)
 

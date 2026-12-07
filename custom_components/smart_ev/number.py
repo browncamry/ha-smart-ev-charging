@@ -44,6 +44,7 @@ class SmartEvNumberDescription(NumberEntityDescription):
     option_key: str
     default: float
     as_int: bool = False
+    requires_solar: bool = False
     requires_home_battery: bool = False
     requires_ev_soc: bool = False
     requires_charger_current: bool = False
@@ -61,6 +62,7 @@ NUMBERS: tuple[SmartEvNumberDescription, ...] = (
         native_step=0.5,
         native_unit_of_measurement=UnitOfPower.KILO_WATT,
         mode=NumberMode.BOX,
+        requires_solar=True,
     ),
     SmartEvNumberDescription(
         key="max_house_load_kw",
@@ -73,6 +75,7 @@ NUMBERS: tuple[SmartEvNumberDescription, ...] = (
         native_step=0.5,
         native_unit_of_measurement=UnitOfPower.KILO_WATT,
         mode=NumberMode.BOX,
+        requires_solar=True,
     ),
     SmartEvNumberDescription(
         key="morning_min_home_soc",
@@ -152,6 +155,7 @@ NUMBERS: tuple[SmartEvNumberDescription, ...] = (
         native_step=1,
         native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
         mode=NumberMode.SLIDER,
+        requires_solar=True,
         requires_charger_current=True,
     ),
     SmartEvNumberDescription(
@@ -180,6 +184,8 @@ async def async_setup_entry(
     coordinator: SmartEvCoordinator = hass.data[DOMAIN][entry.entry_id]
     entities = []
     for desc in NUMBERS:
+        if desc.requires_solar and not coordinator.has_solar:
+            continue
         if desc.requires_home_battery and not coordinator.has_home_battery:
             continue
         if desc.requires_ev_soc and not coordinator.has_ev_soc:
