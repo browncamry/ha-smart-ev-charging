@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ha-smart-ev"
+version = "0.1.0"
+description = "Hardware-agnostic Home Assistant custom integration for excess solar EV charging, home battery protection, tariff windows, HVAC load shedding, and overnight low-SOC top-up."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["."]

@@ -1,0 +1,110 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart EV Charger Optimizer — Charger Type",
+        "description": "Choose how Home Assistant starts and stops your EV charger, plus your electrical phase & voltage settings.",
+        "data": {
+          "charger_control_type": "Charger start/stop control type",
+          "phases": "Charger AC phases",
+          "grid_voltage": "Nominal grid voltage (V)",
+          "consumed_includes_ev_load": "House consumed power sensor includes EV charger load"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Smart EV Charger Optimizer",
+        "description": "Update charger type, electrical parameters, or swap connected entities.",
+        "data": {
+          "charger_control_type": "Charger start/stop control type",
+          "phases": "Charger AC phases",
+          "grid_voltage": "Nominal grid voltage (V)",
+          "consumed_includes_ev_load": "House consumed power sensor includes EV charger load"
+        }
+      },
+      "charger": {
+        "title": "EV Charger Entities",
+        "description": "Select the start/stop controls, optional charger state sensor, and optional output current slider (for dynamic solar amps).",
+        "data": {
+          "charger_start_button": "Start charging button (e.g. button.sigen_ac_charger_start_charging)",
+          "charger_stop_button": "Stop charging button (e.g. button.sigen_ac_charger_stop_charging)",
+          "charger_switch": "Charging enable switch",
+          "charger_select": "Charging mode select entity",
+          "charger_select_start_option": "Mode option to start charging",
+          "charger_select_stop_option": "Mode option to stop charging",
+          "charger_state_sensor": "Charger system state sensor (optional)",
+          "charger_charging_states": "State values meaning 'Charging' (comma-separated)",
+          "charger_ready_states": "State values meaning 'Ready / Plugged / Reserving' (comma-separated)",
+          "charger_current_entity": "Charger output current number entity (optional)",
+          "charger_power_sensor": "Charger active power sensor (optional)"
+        }
+      },
+      "energy": {
+        "title": "Solar PV, House Load & Home Battery",
+        "description": "Select your inverter/meter sensors. Units (W, kW, MW) are normalized automatically. Home battery is optional.",
+        "data": {
+          "pv_power_sensor": "Solar PV power sensor",
+          "consumed_power_sensor": "House consumed power sensor (optional)",
+          "grid_power_sensor": "Net grid power sensor (optional, +import / -export)",
+          "grid_invert_sign": "Invert grid sensor sign (enable if + means export)",
+          "home_battery_soc_sensor": "Home battery SOC sensor (optional)"
+        }
+      },
+      "extras": {
+        "title": "EV Telemetry, HVAC Load-Shedding & Notifications",
+        "description": "All fields here are optional. EV SOC is automatically cached so sleeping vehicles retain their last known battery level.",
+        "data": {
+          "ev_soc_sensor": "EV battery level sensor (optional)",
+          "ev_plug_sensor": "EV plugged-in sensor (optional)",
+          "hvac_entities": "HVAC climate entities that pause EV charging when active (optional)",
+          "hvac_blocking_modes": "HVAC modes that pause EV charging (comma-separated)",
+          "notify_service": "Notification action for emergency charging (e.g. rest_command.notify_callmebot or notify.mobile_app_phone)",
+          "dry_run": "Dry-Run Mode (Advise Only — simulate decisions without controlling the charger)"
+        }
+      }
+    },
+    "error": {
+      "missing_charger_controls": "Please select the required charger start/stop entity for the chosen control type."
+    },
+    "abort": {
+      "reconfigure_successful": "Smart EV Charger Optimizer reconfigured successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Schedule Windows & Advanced Tuning",
+        "description": "Customize tariff windows (HH:MM), solar/load thresholds, and anti-flicker debounce delays.",
+        "data": {
+          "dry_run": "Dry-Run Mode (Advise Only — simulate decisions without controlling the charger)",
+          "enable_free_window": "Enable free / super-off-peak tariff window",
+          "free_window_auto_charge": "Automatically start charging during free window",
+          "enable_emergency_charging": "Enable overnight low-SOC emergency charging",
+          "enable_hvac_load_shedding": "Enable HVAC load-shedding protection",
+          "enable_morning_battery_boost": "Enable morning battery-assisted current boost",
+          "morning_solar_start": "Morning solar window start (HH:MM)",
+          "morning_solar_end": "Morning solar window end (HH:MM)",
+          "morning_boost_start": "Morning battery boost start (HH:MM)",
+          "free_window_start": "Free tariff window start (HH:MM)",
+          "free_window_end": "Free tariff window end (HH:MM)",
+          "afternoon_solar_start": "Afternoon solar window start (HH:MM)",
+          "afternoon_solar_end": "Afternoon solar window end (HH:MM)",
+          "peak_cutoff_start": "Evening peak cutoff start (HH:MM)",
+          "evening_current_reset_time": "Evening max-current reset time (HH:MM)",
+          "emergency_start": "Overnight emergency window start (HH:MM)",
+          "emergency_end": "Overnight emergency window end (HH:MM)",
+          "hvac_guard_start": "HVAC load-shedding guard start (HH:MM)",
+          "hvac_guard_end": "HVAC load-shedding guard end (HH:MM)",
+          "high_solar_power_kw": "Stepped mode: High solar threshold (kW)",
+          "stop_house_load_kw": "Overload stop threshold for total consumption (kW)",
+          "high_solar_max_load_kw": "Stepped mode: Max house load for high amps (kW)",
+          "morning_boost_min_home_soc": "Morning boost min home battery SOC (%)",
+          "home_soc_hysteresis": "Home battery SOC stop hysteresis (%)",
+          "free_window_max_ev_soc": "Free window max EV SOC target (%)",
+          "start_delay_seconds": "Solar start debounce delay (seconds)",
+          "stop_delay_seconds": "Solar stop debounce delay (seconds)",
+          "current_update_cooldown_seconds": "Current adjustment cooldown (seconds)"
+        }
+      }
+    }
+  }
+}
