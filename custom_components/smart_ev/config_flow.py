@@ -183,10 +183,8 @@ class SmartEvConfigFlow(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
         """Allow users to swap charger, inverter, or EV sensors cleanly."""
-        self._reconfigure_entry = self.hass.config_entries.async_get_entry(
-            self.context["entry_id"]
-        )
-        if self._reconfigure_entry is not None and not self._data:
+        self._reconfigure_entry = self._get_reconfigure_entry()
+        if not self._data:
             self._data = dict(self._reconfigure_entry.data)
 
         if user_input is not None:
@@ -426,22 +424,25 @@ class SmartEvConfigFlow(ConfigFlow, domain=DOMAIN):
             {
                 vol.Required(
                     CONF_CHARGER_CONTROL_TYPE,
-                    default=defaults.get(
-                        CONF_CHARGER_CONTROL_TYPE, DEFAULT_CHARGER_CONTROL_TYPE
+                    default=str(
+                        defaults.get(
+                            CONF_CHARGER_CONTROL_TYPE,
+                            DEFAULT_CHARGER_CONTROL_TYPE.value,
+                        )
                     ),
                 ): selector.SelectSelector(
                     selector.SelectSelectorConfig(
                         options=[
                             selector.SelectOptionDict(
-                                value=ChargerControlType.START_STOP_BUTTONS,
+                                value=ChargerControlType.START_STOP_BUTTONS.value,
                                 label="Start & Stop Buttons (Sigenergy AC Charger, etc.)",
                             ),
                             selector.SelectOptionDict(
-                                value=ChargerControlType.SWITCH,
+                                value=ChargerControlType.SWITCH.value,
                                 label="On/Off Switch (Wallbox, OCPP, Tesla, Easee, OpenEVSE)",
                             ),
                             selector.SelectOptionDict(
-                                value=ChargerControlType.SELECT,
+                                value=ChargerControlType.SELECT.value,
                                 label="Mode Select (MyEnergi Zappi, etc.)",
                             ),
                         ],
@@ -465,7 +466,7 @@ class SmartEvConfigFlow(ConfigFlow, domain=DOMAIN):
                     default=int(defaults.get(CONF_GRID_VOLTAGE, DEFAULT_GRID_VOLTAGE)),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=110, max=260, step=1, unit_of_measurement="V", mode="box"
+                        min=110, max=260, step=1, unit_of_measurement="V", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
                 vol.Required(
@@ -653,7 +654,7 @@ class SmartEvOptionsFlowHandler(OptionsFlow):
                     ),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=1.0, max=30.0, step=0.5, unit_of_measurement="kW", mode="box"
+                        min=1.0, max=30.0, step=0.5, unit_of_measurement="kW", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
                 vol.Required(
@@ -663,7 +664,7 @@ class SmartEvOptionsFlowHandler(OptionsFlow):
                     ),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=1.0, max=25.0, step=0.5, unit_of_measurement="kW", mode="box"
+                        min=1.0, max=25.0, step=0.5, unit_of_measurement="kW", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
                 vol.Required(
@@ -675,7 +676,7 @@ class SmartEvOptionsFlowHandler(OptionsFlow):
                     ),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=0.5, max=15.0, step=0.1, unit_of_measurement="kW", mode="box"
+                        min=0.5, max=15.0, step=0.1, unit_of_measurement="kW", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
                 vol.Required(
@@ -688,7 +689,7 @@ class SmartEvOptionsFlowHandler(OptionsFlow):
                     ),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=0, max=100, step=5, unit_of_measurement="%", mode="box"
+                        min=0, max=100, step=5, unit_of_measurement="%", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
                 vol.Required(
@@ -698,7 +699,7 @@ class SmartEvOptionsFlowHandler(OptionsFlow):
                     ),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=0, max=25, step=1, unit_of_measurement="%", mode="box"
+                        min=0, max=25, step=1, unit_of_measurement="%", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
                 vol.Required(
@@ -710,7 +711,7 @@ class SmartEvOptionsFlowHandler(OptionsFlow):
                     ),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=20, max=100, step=5, unit_of_measurement="%", mode="box"
+                        min=20, max=100, step=5, unit_of_measurement="%", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
                 vol.Required(
@@ -720,7 +721,7 @@ class SmartEvOptionsFlowHandler(OptionsFlow):
                     ),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=0, max=600, step=15, unit_of_measurement="s", mode="box"
+                        min=0, max=600, step=15, unit_of_measurement="s", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
                 vol.Required(
@@ -730,7 +731,7 @@ class SmartEvOptionsFlowHandler(OptionsFlow):
                     ),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=0, max=600, step=15, unit_of_measurement="s", mode="box"
+                        min=0, max=600, step=15, unit_of_measurement="s", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
                 vol.Required(
@@ -743,7 +744,7 @@ class SmartEvOptionsFlowHandler(OptionsFlow):
                     ),
                 ): selector.NumberSelector(
                     selector.NumberSelectorConfig(
-                        min=0, max=600, step=15, unit_of_measurement="s", mode="box"
+                        min=0, max=600, step=15, unit_of_measurement="s", mode=selector.NumberSelectorMode.BOX
                     )
                 ),
             }
